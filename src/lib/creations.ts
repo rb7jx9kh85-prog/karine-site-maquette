@@ -1,14 +1,22 @@
-export type Category =
-  | "enfants"
-  | "adultes"
-  | "evenements";
+export type Category = "enfants" | "adultes" | "evenements";
+
+export type UniverseName =
+  | "Féerique"
+  | "Personnages"
+  | "Gaming"
+  | "Automobile"
+  | "Espace"
+  | "Animaux"
+  | "Élégant"
+  | "Humoristique"
+  | "Baptêmes";
 
 export interface Creation {
   src: string;
   alt: string;
   title: string;
   category: Category;
-  universe: string;
+  universe: UniverseName;
   /** Aspect ratio hint for masonry sizing */
   w: number;
   h: number;
@@ -245,3 +253,57 @@ export const creations: Creation[] = [
 ];
 
 export const featuredCreations = creations.filter((c) => c.featured);
+
+/** Editorial note attached to each universe, shown on the "Univers" page. */
+const universeCopy: Record<UniverseName, string> = {
+  Féerique:
+    "Fées, papillons et maisons champignons — les univers où tout devient possible.",
+  Personnages:
+    "Les héros préférés des enfants, modelés un à un et posés sur le gâteau.",
+  Gaming:
+    "Des blocs de Minecraft aux couleurs de Fortnite, l'écran passe à table.",
+  Automobile:
+    "Circuits, bolides et mécaniques : le thème favori des grands anniversaires.",
+  Espace: "Fusées, astronautes et ciels étoilés pour les rêveurs de galaxies.",
+  Animaux:
+    "Faons, oursons et petites forêts, pour les premières bougies tout en douceur.",
+  Élégant:
+    "Cœurs, rubans et perles — la ligne épurée quand l'occasion demande de la retenue.",
+  Humoristique:
+    "Les créations qui font rire toute la table avant même la première part.",
+  Baptêmes:
+    "Montgolfières, nuages et pastels pour accueillir les tout-petits.",
+};
+
+export interface Universe {
+  name: UniverseName;
+  slug: string;
+  description: string;
+  /** Image used as the universe cover, taken from its creations. */
+  cover: Creation;
+  creations: Creation[];
+}
+
+function slugify(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/**
+ * Universes are derived from the creations themselves, so adding a creation
+ * is enough to keep the "Univers" page in sync — nothing else to update.
+ */
+export const universes: Universe[] = (Object.keys(universeCopy) as UniverseName[])
+  .map((name) => ({ name, items: creations.filter((c) => c.universe === name) }))
+  .filter(({ items }) => items.length > 0)
+  .map(({ name, items }) => ({
+    name,
+    slug: slugify(name),
+    description: universeCopy[name],
+    cover: items.find((c) => c.featured) ?? items[0],
+    creations: items,
+  }));
