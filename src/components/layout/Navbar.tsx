@@ -81,7 +81,7 @@ export default function Navbar() {
           </ul>
 
           <Link
-            href="/contact"
+            href="/commander#commande"
             className="btn-shine hidden rounded-full bg-chocolat px-5 py-2.5 text-sm font-medium text-creme transition-all duration-300 hover:-translate-y-0.5 hover:bg-framboise lg:inline-block"
           >
             Demander une création
@@ -150,7 +150,7 @@ export default function Navbar() {
               })}
               <li className="pt-2">
                 <Link
-                  href="/contact"
+                  href="/commander#commande"
                   onClick={() => setOpen(false)}
                   className="block rounded-full bg-chocolat px-5 py-3 text-center text-sm font-medium text-creme"
                 >

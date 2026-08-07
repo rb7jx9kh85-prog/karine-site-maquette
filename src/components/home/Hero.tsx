@@ -44,7 +44,7 @@ export default function Hero() {
             style={{ animationDelay: "280ms" }}
           >
             <ButtonLink href="/creations">Découvrir les créations</ButtonLink>
-            <ButtonLink href="/contact" variant="outline">
+            <ButtonLink href="/commander#commande" variant="outline">
               Imaginer mon gâteau
             </ButtonLink>
           </div>

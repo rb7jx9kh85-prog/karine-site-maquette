@@ -3,7 +3,10 @@ import ButtonLink from "@/components/ui/ButtonLink";
 import PageHeader from "@/components/ui/PageHeader";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { site } from "@/lib/site";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { site, whatsappLink } from "@/lib/site";
+
+const whatsappMessage = "Bonjour Karine, ";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -14,6 +17,12 @@ export const metadata: Metadata = {
 
 const channels = [
   {
+    label: "WhatsApp",
+    value: site.contact.phone,
+    href: whatsappLink(whatsappMessage),
+    hint: "Le plus rapide, et idéal pour envoyer des photos d'inspiration.",
+  },
+  {
     label: "Téléphone",
     value: site.contact.phone,
     href: site.contact.phoneHref,
@@ -23,7 +32,7 @@ const channels = [
     label: "Email",
     value: site.contact.email,
     href: site.contact.emailHref,
-    hint: "Idéal pour décrire un projet et joindre des inspirations.",
+    hint: "Idéal pour décrire un projet en détail.",
   },
   {
     label: "Atelier",
@@ -48,10 +57,13 @@ export default function ContactPage() {
         title="Parlons de votre création"
         intro="Parlez à Karine de votre événement, de votre thème ou simplement de ce que vous aimez. Chaque création commence par une idée — même floue."
       >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={site.contact.emailHref} variant="framboise">
-            Écrire à Karine
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <ButtonLink href="/commander#commande" variant="framboise">
+            Remplir le formulaire de commande
           </ButtonLink>
+          <WhatsAppButton message={whatsappMessage} variant="outline">
+            WhatsApp
+          </WhatsAppButton>
           <ButtonLink href={site.contact.phoneHref} variant="outline">
             Appeler le {site.contact.phone}
           </ButtonLink>
@@ -59,7 +71,7 @@ export default function ContactPage() {
       </PageHeader>
 
       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-20">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {channels.map((channel, i) => {
             const content = (
               <div className="group h-full rounded-2xl border border-chocolat/10 bg-white/60 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-framboise/40 hover:shadow-xl hover:shadow-framboise/10">
@@ -78,7 +90,13 @@ export default function ContactPage() {
             return (
               <Reveal key={channel.label} delay={i * 120}>
                 {channel.href ? (
-                  <a href={channel.href} className="block h-full">
+                  <a
+                    href={channel.href}
+                    className="block h-full"
+                    {...(channel.label === "WhatsApp"
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
                     {content}
                   </a>
                 ) : (
@@ -143,12 +161,12 @@ export default function ContactPage() {
               {site.since}
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink href={site.contact.emailHref} variant="framboise">
+              <ButtonLink href="/commander#commande" variant="framboise">
                 Demander une création personnalisée
               </ButtonLink>
-              <ButtonLink href="/creations" variant="ghost">
-                Voir les créations
-              </ButtonLink>
+              <WhatsAppButton message={whatsappMessage} variant="ghost">
+                Écrire sur WhatsApp
+              </WhatsAppButton>
             </div>
           </Reveal>
         </div>

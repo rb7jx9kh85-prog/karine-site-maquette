@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import ContactCta from "@/components/sections/ContactCta";
+import OrderSection from "@/components/order/OrderSection";
 import Accordion from "@/components/ui/Accordion";
 import ButtonLink from "@/components/ui/ButtonLink";
 import PageHeader from "@/components/ui/PageHeader";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { faq, steps } from "@/lib/content";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Commander",
@@ -23,9 +22,7 @@ export default function CommanderPage() {
         title="Commander est plus simple qu'il n'y paraît"
         intro="Vous n'avez pas besoin de savoir exactement ce que vous voulez — c'est le travail de Karine de vous aider à l'imaginer. Voici comment se déroule une commande, du premier message au jour de la fête."
       >
-        <ButtonLink href={site.contact.emailHref}>
-          Démarrer une demande
-        </ButtonLink>
+        <ButtonLink href="#commande">Démarrer une demande</ButtonLink>
       </PageHeader>
 
       <section className="bg-chocolat py-20 text-creme sm:py-28">
@@ -62,6 +59,8 @@ export default function CommanderPage() {
         </div>
       </section>
 
+      <OrderSection />
+
       <section className="mx-auto max-w-3xl px-5 py-20 sm:px-6 sm:py-28">
         <SectionHeading
           eyebrow="Questions fréquentes"
@@ -73,12 +72,6 @@ export default function CommanderPage() {
           <Accordion items={faq} />
         </Reveal>
       </section>
-
-      <ContactCta
-        eyebrow="Première étape"
-        title="Partagez votre idée"
-        text="Une date, une occasion, un prénom : Karine s'occupe du reste."
-      />
     </>
   );
 }

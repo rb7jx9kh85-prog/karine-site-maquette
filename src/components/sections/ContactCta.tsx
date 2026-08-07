@@ -1,6 +1,10 @@
 import ButtonLink from "@/components/ui/ButtonLink";
 import Reveal from "@/components/ui/Reveal";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { site } from "@/lib/site";
+
+const whatsappMessage =
+  "Bonjour Karine, je souhaiterais commander une création personnalisée. Voici mon idée : ";
 
 interface ContactCtaProps {
   eyebrow?: string;
@@ -36,12 +40,12 @@ export default function ContactCta({
           </p>
 
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <ButtonLink href={site.contact.emailHref} variant="framboise">
+            <ButtonLink href="/commander#commande" variant="framboise">
               Demander une création personnalisée
             </ButtonLink>
-            <ButtonLink href="/creations" variant="ghost">
-              Voir les créations
-            </ButtonLink>
+            <WhatsAppButton message={whatsappMessage} variant="ghost">
+              Écrire sur WhatsApp
+            </WhatsAppButton>
           </div>
 
           <div className="mx-auto mt-14 grid max-w-2xl grid-cols-1 gap-6 border-t border-creme/15 pt-8 text-sm sm:grid-cols-3">

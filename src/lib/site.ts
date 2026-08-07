@@ -17,6 +17,8 @@ export const site = {
     phoneHref: "tel:+41793210592",
     email: "gillioz_karine@yahoo.de",
     emailHref: "mailto:gillioz_karine@yahoo.de",
+    /** Same number as `phone`, in the international format wa.me requires. */
+    whatsappNumber: "41793210592",
   },
   address: {
     street: "Chemin d'Arche 19B",
@@ -25,7 +27,18 @@ export const site = {
     region: "Valais",
     country: "CH",
   },
+  /**
+   * Public Web3Forms access key. Unlike an API secret, this key is designed
+   * to be embedded in client-side code — Web3Forms identifies the form by
+   * it and rejects submissions from unregistered domains.
+   */
+  web3formsAccessKey: "e0abe0da-54f1-4126-8e4e-d3abd21eba1a",
 } as const;
+
+/** Builds a wa.me link that opens a chat with a pre-filled message. */
+export function whatsappLink(message: string) {
+  return `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
 export type NavLink = {
   href: string;
